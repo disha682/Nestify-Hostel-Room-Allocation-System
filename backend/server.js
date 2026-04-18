@@ -3,6 +3,10 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 
+// ✅ NEW (Socket imports)
+import http from "http";
+import { Server } from "socket.io";
+
 // Routes import (IMPORTANT FIX)
 import authRoutes from "./routes/authRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
@@ -15,6 +19,26 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 dotenv.config();
 
 const app = express();
+
+// ✅ NEW (create server for socket)
+const server = http.createServer(app);
+
+// ✅ NEW (Socket setup)
+const io = new Server(server, {
+  cors: {
+    origin: "http://localhost:3000",
+    credentials: true,
+  },
+});
+
+// ✅ NEW (Socket connection)
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
+
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", socket.id);
+  });
+});
 
 // Middleware
 app.use(cors());
@@ -51,9 +75,14 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ✅ Server Start
+// ❌ OLD (remove this)
+// app.listen(PORT, () => {
+//   console.log(`Server running on port ${PORT}`);
+// });
+
+// ✅ NEW (IMPORTANT - use server.listen)
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

@@ -14,6 +14,7 @@ import Profile from "./pages/Profile";
 import SelectRoom from "./pages/SelectRoom";
 import AdminHelpdesk from "./pages/AdminHelpdesk";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import AdminLayout from "./components/AdminLayout";
 
 const AppLayout = () => {
   const { user } = useAuth();
@@ -32,7 +33,7 @@ const AppLayout = () => {
   }
 
   return (
-    <div className="app-bg min-h-screen flex flex-col">
+    <div className="flex flex-col min-h-screen app-bg">
       {user && <Navbar />}
       <main className={`flex-1 ${user ? "pt-20" : ""}`}>
         <Routes>
